@@ -45,6 +45,7 @@ pub enum Action {
     NewSession,
     Quit,
     CopyMessage,
+    CopyUuid,
     TitleUpdate { uuid: String, title: String },
     StartEditTitle,
     EditTitleChar(char),
@@ -166,6 +167,18 @@ impl App {
                     Some(msg) => {
                         match Clipboard::new().and_then(|mut cb| cb.set_text(msg)) {
                             Ok(()) => self.status = "Message copied.".into(),
+                            Err(e) => self.status = format!("Copy failed: {e}"),
+                        }
+                    }
+                    None => self.status = "Nothing to copy.".into(),
+                }
+                Ok(Response::Continue)
+            }
+            Action::CopyUuid => {
+                match self.current_session().map(|s| s.uuid.clone()) {
+                    Some(uuid) => {
+                        match Clipboard::new().and_then(|mut cb| cb.set_text(uuid)) {
+                            Ok(()) => self.status = "Session UUID copied.".into(),
                             Err(e) => self.status = format!("Copy failed: {e}"),
                         }
                     }

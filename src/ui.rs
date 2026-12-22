@@ -335,8 +335,8 @@ fn render_sessions(frame: &mut Frame, app: &App, area: Rect, state: &mut ratatui
 }
 
 fn render_preview(frame: &mut Frame, app: &App, area: Rect, theme: &Theme) {
-    let text = app
-        .current_session()
+    let session = app.current_session();
+    let text = session
         .and_then(|s| s.first_message.as_deref())
         .unwrap_or("");
 
@@ -346,14 +346,21 @@ fn render_preview(frame: &mut Frame, app: &App, area: Rect, theme: &Theme) {
         Style::default().fg(theme.inactive)
     };
 
+    let mut block = Block::bordered()
+        .title(" Message ")
+        .border_style(border_style);
+    if let Some(s) = session {
+        // Full UUID — the same id `claude` prints on exit and accepts via `--resume`.
+        block = block.title_bottom(
+            Line::from(Span::styled(format!(" {} ", s.uuid), Style::default().fg(theme.meta)))
+                .right_aligned(),
+        );
+    }
+
     frame.render_widget(
         Paragraph::new(text)
             .wrap(Wrap { trim: false })
-            .block(
-                Block::bordered()
-                    .title(" Message ")
-                    .border_style(border_style),
-            )
+            .block(block)
             .style(Style::default().fg(theme.preview_text)),
         area,
     );
@@ -370,7 +377,7 @@ fn render_status(frame: &mut Frame, app: &App, area: Rect, theme: &Theme) {
         (status, Style::default().fg(theme.status_msg))
     } else {
         (
-            " [↑↓/jk] Navigate  [Tab] Switch pane  [Enter] Resume  [n] New  [e] Edit title  [y] Copy  [d] Delete  [q] Quit",
+            " [↑↓/jk] Navigate  [Tab] Switch pane  [Enter] Resume  [n] New  [e] Edit title  [y] Copy msg  [u] Copy UUID  [d] Delete  [q] Quit",
             Style::default().fg(theme.hint),
         )
     };
