@@ -192,6 +192,7 @@ where
                 KeyCode::Char('d') => Action::RequestDelete,
                 KeyCode::Char('e') => Action::StartEditTitle,
                 KeyCode::Char('y') => Action::CopyMessage,
+                KeyCode::Char('u') => Action::CopyUuid,
                 _ => continue,
             },
         };

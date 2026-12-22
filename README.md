@@ -14,7 +14,7 @@ A terminal UI for browsing and resuming [Claude Code](https://claude.ai/code) se
 - Full first message preview when navigating sessions
 - Resume any session — `ccm` `cd`s to the original project directory and hands off to `claude --resume`
 - Edit session titles inline
-- Copy the first message to the clipboard
+- Copy the first message or the session UUID to the clipboard
 - Delete old sessions with confirmation
 - Themeable: built-in named themes and per-color config file overrides
 
@@ -53,6 +53,7 @@ ccm [--theme <name>]
 | `Enter` | Resume session / switch to sessions pane |
 | `e` | Edit session title inline |
 | `y` | Copy first message to clipboard |
+| `u` | Copy session UUID to clipboard |
 | `d` | Delete session (with confirmation) |
 | `q` / `Ctrl+C` | Quit |
 
